@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conférence offerte — Sortez définitivement du burn-out | Théo Duverger</title>
+<meta name="description" content="Conférence gratuite en ligne : la Méthode QuickChange pour sortir durablement du burn-out, retrouver confiance et énergie, et ne plus jamais replonger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16302A;          /* vert sapin très profond */
+  --pine:#1E4038;         /* vert sapin */
+  --sage:#A9C3B4;         /* sauge claire */
+  --mist:#E8EFE9;         /* brume verte */
+  --linen:#F7F5EF;        /* lin */
+  --amber:#D9A13B;        /* ambre / lumière du matin */
+  --amber-deep:#B87F1E;
+  --white:#FFFFFF;
+  --text:#2B3B36;
+  --text-soft:#5C6E67;
+  --radius:18px;
+  --shadow:0 18px 50px rgba(22,48,42,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Figtree',system-ui,sans-serif;
+  color:var(--text);
+  background:var(--linen);
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.15;color:var(--ink)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px;margin:0 auto}
+
+/* ---------- Barre d'urgence ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--ink);color:var(--linen);
+  font-size:14.5px;letter-spacing:.2px;
+  padding:9px 16px;text-align:center;
+}
+.topbar strong{color:var(--amber);font-weight:600}
+.topbar .count{font-variant-numeric:tabular-nums;font-weight:600;color:#fff}
+
+/* ---------- Header ---------- */
+header.site{
+  background:var(--pine);
+  padding:22px 0 0;
+}
+.site .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{height:34px;filter:brightness(0) invert(1);opacity:.92}
+.header-cta{
+  font-size:14px;font-weight:600;color:var(--linen);
+  text-decoration:none;border:1px solid rgba(247,245,239,.35);
+  padding:9px 18px;border-radius:99px;transition:.25s;
+}
+.header-cta:hover{background:rgba(247,245,239,.12)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--pine);
+  color:var(--linen);
+  padding:64px 0 96px;
+}
+/* halo respirant — élément signature */
+.breath{
+  position:absolute;left:50%;top:-180px;transform:translateX(-50%);
+  width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,
+    rgba(217,161,59,.28) 0%,
+    rgba(169,195,180,.14) 38%,
+    rgba(30,64,56,0) 70%);
+  animation:breathe 9s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes breathe{
+  0%,100%{transform:translateX(-50%) scale(1);opacity:.85}
+  50%{transform:translateX(-50%) scale(1.12);opacity:1}
+}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--amber)}
+.hero h1{
+  font-size:clamp(34px,4.4vw,52px);
+  color:#fff;margin-bottom:20px;
+}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .sub{
+  font-size:18.5px;color:rgba(247,245,239,.85);
+  max-width:520px;margin-bottom:28px;
+}
+.session{
+  display:flex;flex-wrap:wrap;gap:12px 26px;
+  font-size:15px;color:var(--linen);margin-bottom:30px;
+}
+.session span{display:flex;align-items:center;gap:8px}
+.session svg{width:17px;height:17px;stroke:var(--amber)}
+.proof-row{display:flex;gap:28px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(247,245,239,.18)}
+.proof-row .p b{display:block;font-family:'Fraunces',serif;font-size:26px;color:#fff;line-height:1.1}
+.proof-row .p span{font-size:13.5px;color:rgba(247,245,239,.7)}
+
+/* carte formulaire */
+.card{
+  background:var(--white);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:34px 32px;color:var(--text);
+}
+.card h3{font-size:22px;margin-bottom:6px}
+.card .card-sub{font-size:14.5px;color:var(--text-soft);margin-bottom:22px}
+.field{margin-bottom:14px}
+.field input{
+  width:100%;padding:15px 16px;border-radius:12px;
+  border:1.5px solid #D8DED9;background:#FBFBF8;
+  font:inherit;font-size:15.5px;transition:.2s;
+}
+.field input:focus{outline:none;border-color:var(--pine);background:#fff}
+.btn{
+  display:block;width:100%;text-align:center;
+  background:var(--amber);color:var(--ink);
+  font-weight:700;font-size:16.5px;letter-spacing:.2px;
+  padding:17px 22px;border:none;border-radius:12px;cursor:pointer;
+  text-decoration:none;transition:.22s;
+  box-shadow:0 10px 24px rgba(217,161,59,.35);
+}
+.btn:hover{background:var(--amber-deep);color:#fff;transform:translateY(-1px)}
+.micro{
+  margin-top:14px;font-size:13px;color:var(--text-soft);
+  text-align:center;line-height:1.5;
+}
+.micro svg{width:13px;height:13px;vertical-align:-2px;stroke:var(--pine)}
+.portrait{
+  margin:-6px auto 18px;width:96px;height:96px;border-radius:50%;
+  object-fit:cover;border:3px solid var(--mist);
+}
+
+/* ---------- Sections ---------- */
+section{padding:88px 0}
+.kicker{
+  font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber-deep);margin-bottom:14px;
+}
+h2{font-size:clamp(27px,3.2vw,38px);margin-bottom:18px}
+.lead{font-size:18px;color:var(--text-soft);max-width:640px}
+
+/* Identification */
+.pain{background:var(--linen)}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:20px}
+.pain-list{list-style:none;margin-top:8px}
+.pain-list li{
+  position:relative;padding:16px 0 16px 40px;
+  border-bottom:1px solid #E4E1D6;font-size:16.5px;
+}
+.pain-list li:last-child{border:none}
+.pain-list li::before{
+  content:"";position:absolute;left:4px;top:22px;
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid var(--sage);
+}
+.pain-aside{
+  background:var(--mist);border-radius:var(--radius);
+  padding:34px 32px;position:sticky;top:80px;
+}
+.pain-aside p{font-family:'Fraunces',serif;font-size:21px;line-height:1.45;color:var(--ink)}
+.pain-aside .sig{font-family:'Figtree';font-size:14px;color:var(--text-soft);margin-top:16px}
+
+/* Transition bonne nouvelle */
+.turn{background:var(--pine);color:var(--linen);text-align:center;position:relative;overflow:hidden}
+.turn .breath{top:auto;bottom:-560px;opacity:.7}
+.turn h2{color:#fff;max-width:760px;margin:0 auto 18px}
+.turn h2 em{font-style:italic;color:var(--amber)}
+.turn p{max-width:620px;margin:0 auto;color:rgba(247,245,239,.85);font-size:18px}
+
+/* Découvertes */
+.learn .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+.learn .item{
+  background:#fff;border-radius:var(--radius);padding:30px 26px;
+  border:1px solid #ECE9DF;box-shadow:0 8px 30px rgba(22,48,42,.05);
+}
+.learn .n{
+  font-family:'Fraunces',serif;font-size:15px;font-weight:600;
+  color:var(--amber-deep);letter-spacing:.08em;margin-bottom:14px;display:block;
+}
+.learn h3{font-size:19.5px;margin-bottom:10px;line-height:1.3}
+.learn p{font-size:15px;color:var(--text-soft)}
+.learn .plus{
+  margin-top:26px;background:var(--mist);border-radius:14px;
+  padding:20px 24px;font-size:15.5px;display:flex;gap:12px;align-items:flex-start;
+}
+.learn .plus b{color:var(--ink)}
+.center-cta{text-align:center;margin-top:40px}
+.center-cta .btn{display:inline-block;width:auto;padding:17px 40px}
+
+/* Pour qui */
+.fit{background:var(--linen)}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+.fit-col{border-radius:var(--radius);padding:32px 30px}
+.fit-yes{background:#fff;border:1px solid #E2E8DF}
+.fit-no{background:transparent;border:1.5px dashed #CFCBBC}
+.fit-col h3{font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.fit-col ul{list-style:none}
+.fit-col li{padding:9px 0 9px 30px;position:relative;font-size:15.5px}
+.fit-yes li::before{content:"✓";position:absolute;left:2px;color:var(--amber-deep);font-weight:700}
+.fit-no li::before{content:"—";position:absolute;left:2px;color:#B4AF9F;font-weight:700}
+.fit-no{color:var(--text-soft)}
+
+/* Théo */
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.about img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.about .quote{
+  font-family:'Fraunces',serif;font-size:21px;font-style:italic;
+  color:var(--ink);border-left:3px solid var(--amber);
+  padding-left:20px;margin:22px 0;
+}
+.about p{margin-bottom:14px}
+.badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.badge{
+  background:var(--mist);border-radius:99px;padding:8px 18px;
+  font-size:14px;font-weight:600;color:var(--pine);
+}
+
+/* Témoignages */
+.testi{background:var(--linen)}
+.testi .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:40px 0}
+.t-card{
+  background:#fff;border-radius:var(--radius);padding:28px 26px;
+  border:1px solid #ECE9DF;display:flex;flex-direction:column;gap:16px;
+}
+.stars{color:var(--amber);letter-spacing:3px;font-size:15px}
+.t-card p{font-size:15.5px;flex:1}
+.t-who{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--pine);color:var(--linen);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;flex-shrink:0;
+}
+.t-who b{display:block;font-size:14.5px;color:var(--ink)}
+.t-who span{font-size:13px;color:var(--text-soft)}
+.video-block{max-width:820px;margin:0 auto}
+.video-block video{
+  width:100%;border-radius:var(--radius);box-shadow:var(--shadow);background:#000;
+}
+.video-cap{text-align:center;font-size:14px;color:var(--text-soft);margin-top:14px}
+
+/* FAQ */
+.faq .narrow{max-width:720px}
+details{
+  background:#fff;border:1px solid #ECE9DF;border-radius:14px;
+  padding:20px 24px;margin-bottom:12px;
+}
+summary{
+  cursor:pointer;font-weight:600;font-size:16.5px;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Fraunces',serif;font-size:22px;color:var(--amber-deep);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;font-size:15.5px;color:var(--text-soft)}
+
+/* CTA final */
+.final{background:var(--pine);color:var(--linen);text-align:center;position:relative;overflow:hidden;padding:100px 0}
+.final .breath{top:-460px}
+.final h2{color:#fff;max-width:700px;margin:0 auto 16px}
+.final h2 em{color:var(--amber);font-style:italic}
+.final .lead{color:rgba(247,245,239,.85);margin:0 auto 12px}
+.final .count-big{
+  font-family:'Fraunces',serif;font-size:clamp(28px,4vw,40px);
+  color:var(--amber);margin:22px 0 30px;font-variant-numeric:tabular-nums;
+}
+.final .btn{display:inline-block;width:auto;padding:18px 46px;font-size:17px}
+.final .micro{color:rgba(247,245,239,.65)}
+
+/* Footer */
+footer{background:var(--ink);color:rgba(247,245,239,.6);padding:36px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a{color:rgba(247,245,239,.75);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .logo{height:26px;opacity:.7}
+
+/* Responsive */
+@media(max-width:960px){
+  .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:44px}
+  .learn .grid,.testi .grid{grid-template-columns:1fr}
+  .pain-grid,.fit-grid{grid-template-columns:1fr}
+  .pain-aside{position:static}
+  section{padding:64px 0}
+  .hero{padding:48px 0 72px}
+}
+@media(prefers-reduced-motion:reduce){
+  .breath{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ BARRE D'URGENCE ══════════ -->
+<div class="topbar">
+  🌿 Prochaine session en direct : <strong id="session-date">jeudi 23 juillet à 19h00</strong> (heure de Paris) — début dans <span class="count" id="countdown">…</span>
+</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site">
+  <div class="wrap">
+    <img class="logo" src="https://da32ev14kd4yl.cloudfront.net/versioned/acteur-de-sa-vie/Logo/quickchange-logo.png" alt="QuickChange">
+    <a class="header-cta" href="#inscription">Réserver ma place</a>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <div class="breath" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Conférence en ligne · offerte · 1h</span>
+      <h1>Retrouvez votre énergie et votre confiance d'avant <em>sans plus jamais replonger</em> dans le burn-out.</h1>
+      <p class="sub">En 1 heure, découvrez les <strong>3 étapes exactes</strong> de la Méthode QuickChange pour sortir définitivement de l'épuisement — <strong>même si vous vous êtes déjà reposé·e</strong>, même si vous pensez avoir « tout essayé ». Plus de 500 personnes en sont sorties grâce à elle.</p>
+      <div class="session">
+        <span><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Jeudi 23 juillet</span>
+        <span><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 19h00 — heure de Paris</span>
+        <span><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3M1 6h13v12H1z"/></svg> En direct, depuis chez vous</span>
+      </div>
+      <div class="proof-row">
+        <div class="p"><b>20 000+</b><span>participants aux éditions précédentes</span></div>
+        <div class="p"><b>500+</b><span>personnes accompagnées hors du burn-out</span></div>
+        <div class="p"><b>1h</b><span>pour comprendre ce qui change tout</span></div>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="card" id="inscription">
+      <img class="portrait" src="https://da32ev14kd4yl.cloudfront.net/versioned/acteur-de-sa-vie/images/Copie%20de%20FTS%20-%20Template%20Design%20Photos%20Branding%20(550%20%C3%97%20670%20px)%20-%202025-11-13T202827_740.png" alt="Théo Duverger, fondateur de QuickChange">
+      <h3>Réservez votre place gratuite</h3>
+      <p class="card-sub">Animée par <strong>Théo Duverger</strong>, spécialiste du burn-out et conférencier. Les places en direct sont limitées.</p>
+      <!-- ⚠️ Intégration : remplacer action="#" par l'URL de votre autorépondeur (Systeme.io, ActiveCampaign…) -->
+      <form action="#" method="post">
+        <div class="field"><input type="text" name="prenom" placeholder="Votre prénom" required></div>
+        <div class="field"><input type="email" name="email" placeholder="Votre adresse email" required></div>
+        <button class="btn" type="submit">Oui, je veux ne plus jamais replonger →</button>
+      </form>
+      <p class="micro">
+        <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        100 % gratuit · Lien d'accès envoyé par email · Vos données restent confidentielles, désinscription en 1 clic.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ IDENTIFICATION ══════════ -->
+<section class="pain">
+  <div class="wrap">
+    <p class="kicker">Vous vous reconnaissez ?</p>
+    <h2>Officiellement, « ça va mieux ».<br>Mais vous savez que quelque chose ne tient qu'à un fil.</h2>
+    <div class="pain-grid">
+      <ul class="pain-list">
+        <li>La fatigue revient <strong>sans prévenir</strong>, même après une bonne nuit ou des vacances.</li>
+        <li>Le dimanche soir, une boule au ventre s'installe à l'idée de la semaine qui arrive.</li>
+        <li>Votre entourage vous trouve « en forme »… mais vous jouez un rôle pour ne pas inquiéter.</li>
+        <li>Vous n'osez plus dire oui à de nouveaux projets, <strong>par peur de replonger</strong>.</li>
+        <li>Vous avez réduit le rythme, médité, consulté — et pourtant, la sérénité ne revient pas vraiment.</li>
+      </ul>
+      <div class="pain-aside">
+        <p>« Vous avez tenu trop longtemps. Puis tout s'est arrêté. Et on vous a laissé croire que le repos suffirait. Ce n'est pas votre faute : on ne vous a simplement jamais montré ce qui vient après. »</p>
+        <p class="sig">— Théo Duverger, fondateur de QuickChange</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRANSITION ══════════ -->
+<section class="turn">
+  <div class="breath" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Bonne nouvelle : la rechute n'est pas une fatalité.<br>C'est le résultat d'<em>erreurs invisibles</em> — et elles se corrigent.</h2>
+    <p>Le repos répare le corps. Mais il ne change pas les mécanismes qui vous ont menés à l'épuisement. C'est exactement ce que la Méthode QuickChange vient transformer, étape par étape.</p>
+  </div>
+</section>
+
+<!-- ══════════ CE QUE VOUS ALLEZ DÉCOUVRIR ══════════ -->
+<section class="learn">
+  <div class="wrap">
+    <p class="kicker">Au programme de cette heure ensemble</p>
+    <h2>Ce que vous allez découvrir pendant la conférence</h2>
+    <div class="grid">
+      <div class="item">
+        <span class="n">Découverte № 1</span>
+        <h3>L'élément-clé que la plupart des accompagnements passent sous silence</h3>
+        <p>Pourquoi le repos, la méditation et même la thérapie classique ne suffisent souvent pas — et le maillon manquant qui fait toute la différence pour sortir <em>définitivement</em> du burn-out.</p>
+      </div>
+      <div class="item">
+        <span class="n">Découverte № 2</span>
+        <h3>Les 6 erreurs invisibles qui mènent droit à la rechute</h3>
+        <p>La majorité des rechutes surviennent dans les mois qui suivent la reprise. Vous repartirez avec les signaux d'alerte que presque tout le monde ignore — et comment les désamorcer.</p>
+      </div>
+      <div class="item">
+        <span class="n">Découverte № 3</span>
+        <h3>La Méthode QuickChange, pas à pas</h3>
+        <p>Le chemin concret suivi par plus de 500 personnes pour retrouver un vrai équilibre perso/pro, du sens et de l'énergie — sans retomber dans la spirale de l'épuisement.</p>
+      </div>
+    </div>
+    <div class="plus">
+      <span>🎁</span>
+      <span><b>Et en restant jusqu'au bout :</b> une session de questions-réponses en direct avec Théo, pour poser <em>votre</em> situation et repartir avec des réponses concrètes.</span>
+    </div>
+    <div class="center-cta">
+      <a class="btn" href="#inscription">Je réserve ma place gratuite →</a>
+      <p class="micro">Jeudi 23 juillet à 19h00 · En direct · Gratuit</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ POUR QUI ══════════ -->
+<section class="fit">
+  <div class="wrap">
+    <p class="kicker">Auto-diagnostic honnête</p>
+    <h2>Cette conférence est-elle faite pour vous ?</h2>
+    <div class="fit-grid">
+      <div class="fit-col fit-yes">
+        <h3>✦ Elle est pour vous si…</h3>
+        <ul>
+          <li>Vous traversez un burn-out, ou vous en sortez, et vous voulez que ce soit la dernière fois.</li>
+          <li>Vous êtes en arrêt ou en reprise, et l'idée de « retourner comme avant » vous angoisse.</li>
+          <li>Vous avez déjà essayé le repos, les vacances, la réduction du rythme… sans résultat durable.</li>
+          <li>Vous voulez une méthode concrète, pas des injonctions à « lâcher prise ».</li>
+        </ul>
+      </div>
+      <div class="fit-col fit-no">
+        <h3>Elle n'est pas pour vous si…</h3>
+        <ul>
+          <li>Vous cherchez une pilule magique qui agit sans rien changer.</li>
+          <li>Vous voulez juste « tenir » encore quelques mois au même rythme.</li>
+          <li>Vous n'êtes pas prêt·e à consacrer 1h à votre santé.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ À PROPOS DE THÉO ══════════ -->
+<section class="about">
+  <div class="wrap">
+    <img src="https://da32ev14kd4yl.cloudfront.net/versioned/acteur-de-sa-vie/Copie%20de%20FTS%20-%20Template%20Design%20Photos%20Branding%20(550%C2%A0%C3%97%C2%A0670%C2%A0px)%20-%202025-11-12T134929_142.png" alt="Théo Duverger">
+    <div>
+      <p class="kicker">Votre conférencier</p>
+      <h2>Théo Duverger</h2>
+      <p>Fondateur de <strong>QuickChange</strong>, spécialiste du burn-out et conférencier, Théo a accompagné plus de <strong>500 personnes</strong> hors de l'épuisement — cadres, soignants, entrepreneurs, parents — et réuni plus de <strong>20 000 participants</strong> lors de ses conférences.</p>
+      <p class="quote">« Le burn-out n'est pas une faiblesse. C'est le signal que votre façon de fonctionner doit changer. Et ça, ça s'apprend. »</p>
+      <p>Sa conviction : on ne sort pas du burn-out en attendant que ça passe, mais en transformant les mécanismes profonds qui y ont conduit. C'est tout l'objet de la Méthode QuickChange, qu'il vous partage lors de cette conférence.</p>
+      <div class="badges">
+        <span class="badge">20 000+ participants</span>
+        <span class="badge">500+ personnes accompagnées</span>
+        <span class="badge">Spécialiste du burn-out</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TÉMOIGNAGES ══════════ -->
+<section class="testi">
+  <div class="wrap">
+    <p class="kicker">Ils sont passés par là</p>
+    <h2>Ce qu'en disent les participants</h2>
+    <p class="lead">Plus de 20 000 personnes ont déjà assisté aux éditions précédentes de cette conférence.</p>
+    <div class="grid">
+      <!-- ⚠️ Remplacer par 3 vrais témoignages (prénom, contexte, résultat concret) -->
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>« Après 8 mois d'arrêt, j'avais peur de tout. Cette conférence a mis des mots sur ce que je vivais et m'a donné un vrai plan. J'ai repris le travail sans la boule au ventre. »</p>
+        <div class="t-who"><div class="avatar">CL</div><div><b>Claire</b><span>Cadre RH, 42 ans</span></div></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>« Je pensais avoir tout essayé : repos, méditation, thérapie. En 1h, j'ai compris pourquoi rien ne tenait dans la durée. Ça a été un déclic. »</p>
+        <div class="t-who"><div class="avatar">JM</div><div><b>Jean-Marc</b><span>Entrepreneur, 38 ans</span></div></div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>« Pour la première fois, quelqu'un parlait de l'après-burn-out, pas juste du repos. Je me suis sentie comprise, et surtout je suis repartie avec du concret. »</p>
+        <div class="t-who"><div class="avatar">SO</div><div><b>Sophie</b><span>Infirmière, 47 ans</span></div></div>
+      </div>
+    </div>
+    <div class="video-block">
+      <video controls preload="metadata">
+        <source src="https://da32ev14kd4yl.cloudfront.net/versioned/acteur-de-sa-vie/videos/conference-stop-burnout/temoignages/temoignages%20QuickChange.mp4" type="video/mp4">
+      </video>
+      <p class="video-cap">▶ 2 minutes de témoignages de participants aux éditions précédentes</p>
+    </div>
+    <div class="center-cta">
+      <a class="btn" href="#inscription">Accéder à la conférence gratuite →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="faq">
+  <div class="wrap narrow">
+    <p class="kicker">Questions fréquentes</p>
+    <h2 style="margin-bottom:34px">Avant de nous rejoindre</h2>
+    <details>
+      <summary>Je ne suis pas disponible à cette date. Dois-je quand même m'inscrire ?</summary>
+      <p>Oui. En vous inscrivant, vous recevrez le lien du replay, disponible pendant 48h après la session. Mais le direct reste la meilleure expérience : vous pourrez poser vos questions à Théo en fin de conférence.</p>
+    </details>
+    <details>
+      <summary>Est-ce vraiment gratuit ?</summary>
+      <p>Oui, à 100 %. Cette conférence d'1h est offerte. À la fin, Théo présentera brièvement son accompagnement pour celles et ceux qui souhaitent aller plus loin — sans aucune obligation.</p>
+    </details>
+    <details>
+      <summary>Je suis encore en arrêt / en plein burn-out. Est-ce le bon moment ?</summary>
+      <p>C'est même le meilleur moment. Comprendre ce qui vous arrive et ce qui vient après le repos vous évitera des mois d'errance — et surtout, la rechute. La conférence se suit tranquillement, depuis chez vous.</p>
+    </details>
+    <details>
+      <summary>Que ferez-vous de mon adresse email ?</summary>
+      <p>Elle sert uniquement à vous envoyer votre lien d'accès et le replay. Vos données restent confidentielles, ne sont jamais revendues, et vous pouvez vous désinscrire en un clic, à tout moment.</p>
+    </details>
+    <details>
+      <summary>Faut-il installer quelque chose ?</summary>
+      <p>Non. Un simple lien, cliquable depuis votre ordinateur, tablette ou téléphone. Vous n'apparaissez ni en vidéo ni en audio : vous assistez en toute discrétion.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section class="final">
+  <div class="breath" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker" style="color:var(--amber)">Jeudi 23 juillet · 19h00 · En direct · Gratuit</p>
+    <h2>Le repos vous a remis debout.<br>Il est temps d'apprendre à <em>ne plus jamais retomber</em>.</h2>
+    <p class="lead">1 heure. Une méthode concrète. Et la fin de la peur de replonger.</p>
+    <div class="count-big" id="countdown-final">…</div>
+    <a class="btn" href="#inscription">Je réserve ma place gratuite →</a>
+    <p class="micro">Places en direct limitées · Lien d'accès immédiat par email</p>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="wrap">
+    <img class="logo" src="https://da32ev14kd4yl.cloudfront.net/versioned/acteur-de-sa-vie/Logo/quickchange-logo.png" alt="QuickChange">
+    <div>© 2026 QuickChange — Tous droits réservés · <a href="https://www.quick-change.net/conditions-generales-de-vente/">CGV</a> · <a href="https://www.quick-change.net/mentions-legales-et-politique-de-confidentialite/">Mentions légales &amp; confidentialité</a></div>
+  </div>
+</footer>
+
+<script>
+/* ══════════ CONFIGURATION ══════════
+   Modifiez la date/heure de la prochaine session ici (format ISO, heure de Paris ≈ UTC+2 en été). */
+const SESSION = new Date("2026-07-23T19:00:00+02:00");
+
+const fmt = new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('session-date').textContent = fmt.format(SESSION) + " à " + SESSION.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+
+function tick(){
+  const d = SESSION - new Date();
+  const els = [document.getElementById('countdown'), document.getElementById('countdown-final')];
+  if(d <= 0){ els.forEach(e => e && (e.textContent = "c'est en ce moment !")); return; }
+  const j = Math.floor(d/864e5), h = Math.floor(d%864e5/36e5),
+        m = Math.floor(d%36e5/6e4), s = Math.floor(d%6e4/1e3);
+  const short = (j>0? j+" j " : "") + String(h).padStart(2,'0')+"h "+String(m).padStart(2,'0')+"m "+String(s).padStart(2,'0')+"s";
+  els.forEach(e => e && (e.textContent = short));
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
